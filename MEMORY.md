@@ -60,7 +60,7 @@ Beberapa warna sengaja di-lighten dari orange asli supaya kontras tetap ≥ 4:1.
 
 ## Layout Waybar
 
-- Kiri: `custom/user │ mango/workspaces │ mango/window`
+- Kiri: `│ mango/workspaces │ custom/host │ mango/window` (widget `topi`-nya sudah dihapus)
 - Kanan: `network │ notif │ kernel │ CPU │ RAM │ clock`
 - Separator pakai glyph `│`, `font-size: 7px`, `font-weight: 400`, padding `0 5px`.
 - Tidak ada modul `custom/logo` (placeholder logo sudah dihapus).
