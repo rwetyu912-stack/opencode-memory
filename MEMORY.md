@@ -13,6 +13,7 @@ Baca ini dulu kalau lanjut ngurus desktop user ini di mesin baru.
 - Kalau mengubah file di repo, **jalankan ulang `./install.sh`** supaya script di `~/.local/bin` ikut tersalin (pernah kejadian `shot` stale).
 - Kalau mengubah config MangoWC, reload: `mmsg dispatch reload_config`.
 - Hindari menyimpan password/token di file mana pun.
+- Abbreviation Fish `oc` = `opencode mini` (UI minimal, dipakai karena user nggak suka gap/padding di TUI).
 
 ## Repo GitHub
 
