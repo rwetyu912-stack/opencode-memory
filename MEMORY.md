@@ -30,7 +30,7 @@ Baca ini dulu kalau lanjut ngurus desktop user ini di mesin baru.
 - Service enabled: `waybar.service`, `mako.service`, `swaybg.service`.
 - Caps Lock **normal** (mapping `caps:escape` sudah dihapus).
 - Emoji picker: `Super+.` → rofimoji → fuzzel → clipboard.
-- Widget inisial layout (`mango/layout`) tetap di Waybar kiri antara workspace & window, dipisah `│`. **Read-only** — user nggak mau bind/script ganti layout (sementara cuma mau lihat widget). Jangan tambahin `setlayout`/`setlayout-all` lagi tanpa diminta.
+- Widget Waybar kiri antara workspace & window (dipisah `│`) sekarang `custom/host` yang nampilin `topi@malas ~` (tanpa `>`), dinamis dari `whoami` + `uname -n`. Modul `mango/layout` sudah tidak dipakai. User nggak mau bind/script ganti layout — jangan tambahin `setlayout`/`setlayout-all` lagi tanpa diminta.
 - Screenshot (3 bind, tanpa duplikat):
   - `Super+S` → full (`grim`)
   - `Super+Alt+S` → window (`slurp -w`)
