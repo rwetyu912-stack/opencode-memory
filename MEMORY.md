@@ -30,6 +30,7 @@ Baca ini dulu kalau lanjut ngurus desktop user ini di mesin baru.
 - Service enabled: `waybar.service`, `mako.service`, `swaybg.service`.
 - Caps Lock **normal** (mapping `caps:escape` sudah dihapus).
 - Emoji picker: `Super+.` → rofimoji → fuzzel → clipboard.
+- Ganti layout: `Super+Shift+S` scroller (`S`), `Super+Shift+D` stack/monocle (`M`), `Super+Alt+T` tile (`T`), `Super+Alt+J` cycle (`circle_layout=tile,scroller,monocle,grid,dwindle`). Singkatan layout ada di tengah Waybar via module `mango/layout` + separator `│`.
 - Screenshot (3 bind, tanpa duplikat):
   - `Super+S` → full (`grim`)
   - `Super+Alt+S` → window (`slurp -w`)
