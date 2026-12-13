@@ -9,6 +9,7 @@ Baca ini dulu kalau lanjut ngurus desktop user ini di mesin baru.
 - GitHub: `rwetyu912-stack`.
 - Respons: **casual bahasa Indonesia** ("bro", santai, ringkas, pakai emoji secukupnya).
 - Style desktop: **flat, tanpa glow/shadow**, sudut kotak, separator `│` pendek di tengah.
+- **Border jendela dimatikan** (`border_px=0` di MangoWC, `border_width=0` di Umbriel) — user nggak mau "ring" di sekitar program.
 - Kalau mengubah file di repo, **jalankan ulang `./install.sh`** supaya script di `~/.local/bin` ikut tersalin (pernah kejadian `shot` stale).
 - Kalau mengubah config MangoWC, reload: `mmsg dispatch reload_config`.
 - Hindari menyimpan password/token di file mana pun.
