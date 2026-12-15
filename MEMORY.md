@@ -60,7 +60,7 @@ Beberapa warna sengaja di-lighten dari orange asli supaya kontras tetap ≥ 4:1.
 
 ## Layout Waybar
 
-- Kiri: `mango/workspaces │ custom/host │ mango/window` (widget `topi`-nya sudah dihapus, separator kiri workspace juga dihapus). `mango/workspaces` pakai `hide-empty: true` — workspace kosong hilang kecuali aktif (angka muncul abu-abu saat dipindah ke workspace baru).
+- Kiri: `mango/workspaces │ custom/host │ mango/window` (widget `topi`-nya sudah dihapus, separator kiri workspace juga dihapus). Workspace tampil semua `1..9` berderet — jangan pakai `hide-empty: true` (user sudah balik ke tampilan awal).
 - Kanan: `network │ notif │ kernel │ CPU │ RAM │ clock`
 - Separator pakai glyph `│`, `font-size: 7px`, `font-weight: 400`, padding `0 5px`.
 - Tidak ada modul `custom/logo` (placeholder logo sudah dihapus).
