@@ -33,7 +33,7 @@ Update terakhir: **15 Des 2026**.
 ## Desktop sekarang (Arch, mesin referensi)
 
 - Compositor aktif: **MangoWC 0.19.15** (`mmsg get version` → `0.19.15(release)`), Wayland, session `XDG_CURRENT_DESKTOP=mango`.
-- Wallpaper permanen: **`~/wallpaper/hujan.png`** via `swaybg.service` (`-m fill`). Ganti tema = `set-wallpaper <file.png>` (script di `bin/set-wallpaper`, terinstall ke `~/.local/bin/`).
+- Wallpaper permanen: **`~/wallpaper/hujan.png`** via `swaybg.service` (`-m fill`). Unit-nya selalu nunjuk symlink stabil **`~/wallpaper/current.png`** (bukan file langsung) supaya `install.sh` yang nyalin unit dari repo nggak bikin wallpaper balik ke `orange.png` pas reboot/reinstall — `set-wallpaper` tinggal ganti symlink-nya, `install.sh` membuat symlink itu di instalasi fresh (→ `hujan.png`). Ganti tema = `set-wallpaper <file.png>` (script di `bin/set-wallpaper`, terinstall ke `~/.local/bin/`).
 - Waybar 0.16.0, layer top, height 24, opacity 1, background `rgba(5, 20, 42, 1)`.
 - Service enabled: `waybar.service`, `mako.service`, `swaybg.service`.
 - Caps Lock **normal** (mapping `caps:escape` sudah dihapus).
@@ -162,4 +162,5 @@ Palet `orange.png` lama (bg `#2d120a`, aksen `#e8810c`, teks `#f8d9b6`, dst.) ad
 - 15 Des 2026: Distro target porting diputuskan **Void Linux** (setelah Alpine/Slowroll/Artix dipertimbangkan dan MangoWC terverifikasi ada di Void sebagai `mangowc` 0.19.15 — klaim awal "Void tidak punya" itu salah karena nama paketnya masih nama lama). Repo `mango-dotfiles-void` dibuat & dipush (`7f9917c`, lanjut wallpaper `8094561`).
 - 15 Des 2026: Backup selektif pre-Void (`~/backup-important`, 435M: dokumen, foto, wallpaper, rekaman, profil LibreWolf tersaring, config, save PCSX2/PPSSPP, BIOS, info paket) sempat dibuat dan repo private `backup-arch-2026` sempat terbuat (0 KB), lalu **dibatalkan user di tengah upload** — tidak ada yang ter-upload, remote lokal dicabut, repo kosong di GitHub masih ada (lihat catatan repo). Backup wallpaper 12 file ke 4 repo dotfiles/memory tetap jalan sesuai permintaan setelahnya.
 - 15 Des 2026: `MEMORY.md` ini ditulis ulang (versi sebelumnya 13 Des) + semua sesi OpenCode di-export ke `chats/` di repo ini.
+- 15 Des 2026 (audit stabilitas dotfiles): ketemu unit `swaybg.service` di repo masih template `orange.png` (proses jalan pakai `hujan.png` dari hasil `set-wallpaper`, tapi unit balik orange pas reboot/install ulang) → diperbaiki pakai symlink stabil `~/wallpaper/current.png` di `set-wallpaper` + `install.sh` + unit repo (`mango-dotfiles` `7d6e14a`). Audit juga membersihkan sisa failed-state `mangobar.service` (eksperimen revert, unit sudah tidak ada). Hasil audit: semua config repo == live, semua script `bash -n` OK dan terinstall identik, semua bind punya binary/script ada, validasi fuzzel/Waybar-JSON/fish/fastfetch lolos, sandbox install fresh lolos.
 - Chat lengkap: `CHAT.md` (sesi lama) + `chats/` (semua sesi, snapshot 15 Des 2026) di repo ini.
