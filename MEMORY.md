@@ -25,7 +25,7 @@ Update terakhir: **16 Des 2026** (migrasi Arch → Void sudah terjadi; rewrite G
 ## Repo GitHub
 
 - `https://github.com/rwetyu912-stack/mango-dotfiles-void` — **repo aktif/main sekarang**: MangoWM + Waybar + Mako + system theme untuk **Void Linux** (runit, `exec_once`). Mesin referensi sudah Void beneran sejak ~15-16 Des.
-- `https://github.com/rwetyu912-stack/mango-dotfiles-gentoo` — **baru, 16 Des 2026**: rewrite Gentoo/OpenRC binary-first dari Void. Lokal di `~/mango-dotfiles-gentoo`, commit `86bf528`, remote sudah diarahkan ke repo ini, **push belum beres** (Void tidak punya `gh`/kredensial git; repo GitHub-nya perlu dibuat kosong dulu lalu `git push -u origin main` manual dari terminal user). `setup.sh` **belum pernah dijalankan di Gentoo beneran**; `install.sh` lolos sandbox. Baca `README.md` + `docs/GENTOO.md` repo itu sebelum ngutak-atik.
+- `https://github.com/rwetyu912-stack/mango-dotfiles-gentoo` — **baru, 16 Des 2026**: rewrite Gentoo/OpenRC binary-first dari Void. Lokal di `~/mango-dotfiles-gentoo`, commit `86bf528` **sudah ter-push 16 Des** (repo GitHub dibuat via `gh repo create`, remote `origin` diarahkan ke repo ini). `setup.sh` **belum pernah dijalankan di Gentoo beneran**; `install.sh` lolos sandbox. Baca `README.md` + `docs/GENTOO.md` repo itu sebelum ngutak-atik.
 - `https://github.com/rwetyu912-stack/mango-dotfiles` — versi **Arch** (sejarah/arsip, tidak lagi dipakai harian).
 - `https://github.com/rwetyu912-stack/umbriel-dotfiles` — Umbriel v1 (Noctalia) + Waybar (arsip, sekarang tidak dipakai).
 - `https://github.com/rwetyu912-stack/mango-iso` — source ISO installer MangoWM Arch (`archiso-mango/` di lokal) + GitHub Release.
@@ -47,7 +47,7 @@ Update terakhir: **16 Des 2026** (migrasi Arch → Void sudah terjadi; rewrite G
 - DMS/dux **dihapus total** — jangan perkenalkan lagi. Umbriel juga tidak dipakai lagi (arsip).
 - **Flatpak sudah dihapus total 16 Des** atas permintaan eksplisit user (LibreWolf Flatpak `io.gitlab.librewolf-community` + runtime-nya ~2,6GB dibuang; binary `flatpak` hilang, sisa `/var/lib/flatpak` skeleton kosong 92K root-owned — boleh dibersihkan pakai sudo kapan-kapan, bukan blocker). Konsekuensinya LocalSend Flatpak juga ikut hilang. Jangan install Flatpak lagi tanpa diminta.
 - AI CLI di Void: **cuma `opencode` v2.5.1** (`~/.opencode/bin/opencode`). `agy`/`codex`/`qwen` dll **tidak ada di Void** (itu setup Arch lama) — jangan install ulang tanpa diminta.
-- **`gh` CLI tidak ada di Void** (dulu `~/.local/bin/gh` di Arch) dan tidak ada kredensial git tersimpan (`~/.gitconfig`, `~/.config/gh/hosts.yml` tidak ada). Push HTTPS dari sesi agent akan gagal auth — user push manual dari terminalnya (diminta username/token saat prompt), atau install `gh` dulu kalau diminta user.
+- **`gh` CLI di Void = paket `github-cli` (`xbps-install github-cli`, BUKAN `gh` — itu nama Arch), terpasang 16 Des versi 2.107.0_1.** Auth aktif sebagai `rwetyu912-stack` (`~/.config/gh/hosts.yml`, git protocol https, scopes `repo,gist,workflow,read:org`). Push dari sesi agent jalan normal. **Jangan pernah echo token** dari hosts.yml; kalau perlu status cukup `gh auth status`.
 
 ### MangoWM config aktif (`~/.config/mango/config.conf`, mirror di repo Void)
 
@@ -169,5 +169,5 @@ Palet `orange.png` lama adalah riwayat — file-nya tetap disimpan, tapi **bukan
 - 15 Des 2026: target porting diputuskan **Void Linux**; repo `mango-dotfiles-void` dibuat (`7f9917c` → `8094561`). Backup selektif pre-Void (`~/backup-important`) dibuat tapi upload **dibatalkan user** di tengah jalan — tidak ada yang ter-upload.
 - 15-16 Des 2026: **migrasi ke Void beneran terjadi** (runit, greetd+tuigreet final menggantikan SDDM temporer), semua dotfiles live di Void.
 - 16 Des 2026: **tema GRUB bikin boot error → GRUB default pabrik langsung normal** (`reset-grub-default`; `optimize-grub` dilarang dipakai ulang). **HDD squeeze diterapkan** (bfq/noatime/2MB readahead/writeback halus). **LibreWolf + Flatpak dihapus total**; browser harian = Firefox native 162. **Diagnosa lag Firefox selesai** (ranking di atas: cold HDD > wf-recorder > present-path blocklist). Waybar `sep6` dibuat statis; action `nmcli` rusak dibuang.
-- 16 Des 2026: **rewrite Gentoo** (`mango-dotfiles-gentoo` commit `86bf528`): `setup.sh` binary-first + GURU mangowm, `install.sh` user, docs terstruktur ID/EN (`README`, `docs/GENTOO|PACKAGES|SYSTEM|THEME|WAYBAR`). Push GitHub pending kredensial/user.
+- 16 Des 2026: **rewrite Gentoo** (`mango-dotfiles-gentoo` commit `86bf528`): `setup.sh` binary-first + GURU mangowm, `install.sh` user, docs terstruktur ID/EN (`README`, `docs/GENTOO|PACKAGES|SYSTEM|THEME|WAYBAR`). Repo GitHub dibuat via `gh` (Void package `github-cli`) dan langsung ter-push; memory `11363c6` ikut ter-push hari yang sama.
 - Chat lengkap: `CHAT.md` (sesi lama) + `chats/` (snapshot sesi-sesi, terbaru 16 Des 2026) di repo ini.
